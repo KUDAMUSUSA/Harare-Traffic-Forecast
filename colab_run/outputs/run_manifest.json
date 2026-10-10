@@ -1,0 +1,176 @@
+{
+  "created_utc": "2026-10-10T19:10:08+00:00",
+  "git_commit": "not a git repository",
+  "python": "3.13.16",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "statsmodels": "0.15.0",
+    "torch": "2.11.0+cpu",
+    "holidays": "0.105",
+    "fastapi": "0.141.1",
+    "matplotlib": "3.10.0"
+  },
+  "files": {
+    "data/raw/camera_feed_raw.csv": {
+      "sha256": "b387774b99f512867f7c1f0f1551ce94df51aeb11a9f8767797544b5e8ab4b1f",
+      "bytes": 1583367
+    },
+    "data/raw/holidays_zimbabwe.csv": {
+      "sha256": "55e48462cb8c38fabdd474441a8a4ba2d115bd2dde874e09ec0137ce4268d629",
+      "bytes": 268
+    },
+    "data/raw/rainfall_open_meteo_hourly.csv": {
+      "sha256": "561c028c0edda54cdcf0772b4ae20b847098e764cf1c750a962d1c4a2065eb9c",
+      "bytes": 178132
+    },
+    "data/processed/panel_clean.csv": {
+      "sha256": "a7ca3e4d38f6d0b00301b577a992bab66568ca142b2c4599a51e684ca556bb45",
+      "bytes": 2537021
+    },
+    "data/processed/features_day_ahead.csv": {
+      "sha256": "848550b768f392189116b664af798cfe1b8e7296036f1a51014626e520c7f1a7",
+      "bytes": 7157106
+    },
+    "models/deployed/bundle.joblib": {
+      "sha256": "b0b4f62ed1075e0b5328aab0a4f04e21001a3c0e20d673262123b8bb55a1367f",
+      "bytes": 336303
+    }
+  },
+  "config": {
+    "generator": {
+      "cordon_total_weekday": 170000.0,
+      "mean_weekday_speed_kmh": 32.3,
+      "inbound_profile": [
+        0.07,
+        0.12,
+        0.11,
+        0.08,
+        0.065,
+        0.06,
+        0.06,
+        0.06,
+        0.055,
+        0.06,
+        0.06,
+        0.065,
+        0.05,
+        0.035
+      ],
+      "outbound_profile": [
+        0.03,
+        0.04,
+        0.05,
+        0.055,
+        0.06,
+        0.06,
+        0.065,
+        0.065,
+        0.065,
+        0.075,
+        0.1,
+        0.13,
+        0.11,
+        0.07
+      ],
+      "weekend_profile": [
+        0.03,
+        0.045,
+        0.065,
+        0.085,
+        0.095,
+        0.1,
+        0.1,
+        0.095,
+        0.085,
+        0.075,
+        0.07,
+        0.065,
+        0.05,
+        0.04
+      ],
+      "friday_factor": 1.06,
+      "friday_pm_extra": 1.1,
+      "saturday_factor": 0.62,
+      "sunday_factor": 0.4,
+      "holiday_factor": 0.45,
+      "rain_light_mm": 0.1,
+      "rain_moderate_mm": 2.54,
+      "rain_heavy_mm": 6.35,
+      "rain_capacity_loss": [
+        0.0201,
+        0.0724,
+        0.1413
+      ],
+      "rain_freeflow_loss": [
+        0.02,
+        0.06,
+        0.07
+      ],
+      "rain_demand_factor": 0.97,
+      "wet_road_carryover": 0.5,
+      "incident_rate_weekday": 0.12,
+      "incident_rate_weekend": 0.06,
+      "incident_duration_hours": [
+        1,
+        3
+      ],
+      "incident_capacity_loss": [
+        0.25,
+        0.55
+      ],
+      "day_shock_sd": 0.06,
+      "network_day_shock_sd": 0.03,
+      "speed_noise_sd": 0.05,
+      "trend_per_month": 0.0,
+      "bpr_alpha": 1.0,
+      "bpr_beta": 4.0,
+      "lane_capacity_vph": 900.0,
+      "p_missing_speed": 0.012,
+      "p_missing_count": 0.01,
+      "n_outages": 6,
+      "outage_hours": [
+        3,
+        8
+      ],
+      "p_duplicate": 0.003,
+      "p_impossible_speed": 0.002,
+      "p_alt_timestamp_format": 0.005,
+      "p_messy_corridor_name": 0.005,
+      "seed": 2025,
+      "oracle_draws": 300
+    },
+    "evaluation": {
+      "validation_block": [
+        "2025-02-17",
+        "2025-03-02"
+      ],
+      "test_blocks": [
+        [
+          "2025-03-10",
+          "2025-03-23"
+        ],
+        [
+          "2025-04-07",
+          "2025-04-20"
+        ],
+        [
+          "2025-05-12",
+          "2025-05-25"
+        ],
+        [
+          "2025-06-16",
+          "2025-06-29"
+        ]
+      ],
+      "intraday_max_horizon": 6,
+      "seasonal_period_days": 7,
+      "rain_mode": "observed",
+      "dm_loss": "absolute"
+    },
+    "quick": false,
+    "rain_source": "open-meteo-era5"
+  }
+}

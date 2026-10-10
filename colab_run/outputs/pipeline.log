@@ -1,0 +1,367 @@
+2026-10-10 18:35:45,090 INFO htf.data_sources: Downloading rainfall from https://archive-api.open-meteo.com/v1/archive?latitude=-17.8292&longitude=31.0522&start_date=2025-01-01&end_date=2025-06-30&hourly=precipitation&timezone=Africa%2FHarare
+2026-10-10 18:35:49,736 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 18:35:59,003 INFO pipeline: Data stage done: 27874 rows, rainfall source open-meteo-era5
+2026-10-10 18:36:06,339 INFO pipeline: EDA done (OLS R2 = 0.749)
+2026-10-10 18:36:26,594 INFO htf.backtest: val sarima fit 17.6s
+2026-10-10 18:36:56,778 INFO htf.backtest: val sarima fit 28.3s
+2026-10-10 18:36:57,015 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:36:57,120 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:36:57,236 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:36:57,367 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:36:57,500 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:42:24,152 INFO htf.backtest: val lstm fit 9.7s
+2026-10-10 18:42:32,060 INFO htf.backtest: val lstm fit 7.6s
+2026-10-10 18:42:32,106 INFO htf.backtest: val seasonal_naive fit 0.0s
+2026-10-10 18:42:32,170 INFO pipeline: Tuning done: {"seasonal_naive": {}, "sarima": {"order": [1, 0, 1], "seasonal_order": [0, 1, 1, 14]}, "additive": {"fourier_order": 7, "n_changepoints": 4, "alpha": 0.1}, "gbm": {"day_ahead_params": {"learning_rate": 0.05, "max_iter": 400, "max_leaf_nodes": 63, "min_samples_leaf": 80, "l2_regularization": 1.0, "loss": "absolute_error"}, "intraday_params": {"learning_rate": 0.05, "max_iter": 800, "max_leaf_nodes
+2026-10-10 18:42:32,239 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:43:02,854 INFO htf.backtest: block1 sarima fit 27.8s
+2026-10-10 18:43:03,408 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:44:07,805 INFO htf.backtest: block1 gbm fit 63.3s
+2026-10-10 18:44:19,044 INFO htf.backtest: block1 lstm fit 11.0s
+2026-10-10 18:44:21,768 INFO pipeline: Backtest done
+         task           model     MAE    RMSE   MASE
+3   day_ahead          oracle   4.484   7.113  0.433
+1   day_ahead             gbm   5.059   7.711  0.489
+0   day_ahead        additive   5.085   7.538  0.493
+4   day_ahead          sarima   6.012   8.494  0.582
+5   day_ahead  seasonal_naive   8.502  11.532  0.823
+2   day_ahead            lstm  14.053  17.241  1.360
+6    intraday        additive   4.786   7.238  0.464
+7    intraday             gbm   5.249   8.004  0.507
+8    intraday            lstm   5.400   8.254  0.522
+9    intraday          sarima   5.564   8.078  0.538
+10   intraday  seasonal_naive   8.913  11.878  0.862
+2026-10-10 18:44:44,986 INFO htf.backtest: block1 sarima fit 21.4s
+2026-10-10 18:44:45,205 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:45:04,935 INFO htf.backtest: block1 gbm fit 19.5s
+2026-10-10 18:45:06,772 INFO htf.backtest: block1 lstm fit 1.7s
+2026-10-10 18:45:06,855 INFO pipeline: Rain-unknown experiment done
+      model  MAE_rain_known  MASE_rain_known  MAE_rain_unknown  MASE_rain_unknown  MAE_increase_pct
+0       gbm           5.059            0.489             7.213              0.699            42.578
+1  additive           5.085            0.493             7.469              0.725            46.877
+2    sarima           6.012            0.582             8.403              0.814            39.771
+3      lstm          14.053            1.360            15.047              1.457             7.073
+2026-10-10 18:45:08,790 INFO pipeline: Analysis done
+2026-10-10 18:45:08,883 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:45:11,021 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 18:45:25,742 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:46:02,218 INFO htf.backtest: block1 sarima fit 33.9s
+2026-10-10 18:46:02,470 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:46:13,711 INFO htf.backtest: block1 gbm fit 11.2s
+2026-10-10 18:46:14,906 INFO htf.backtest: block1 lstm fit 1.1s
+2026-10-10 18:46:14,948 INFO pipeline: Sensitivity scenario base done
+2026-10-10 18:46:14,976 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:46:16,057 INFO htf.generator: Calibration: B=168032.8 kappa=0.7353 (lane capacity 662 veh/h)
+2026-10-10 18:46:23,965 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:47:11,979 INFO htf.backtest: block1 sarima fit 44.1s
+2026-10-10 18:47:12,430 INFO htf.backtest: block1 additive fit 0.2s
+2026-10-10 18:47:46,515 INFO htf.backtest: block1 gbm fit 33.8s
+2026-10-10 18:47:48,800 INFO htf.backtest: block1 lstm fit 2.1s
+2026-10-10 18:47:48,875 INFO pipeline: Sensitivity scenario no_rain_effect done
+2026-10-10 18:48:45,548 INFO pipeline: Deployed models: {'day_ahead': 'gbm', 'intraday': 'additive'}
+2026-10-10 18:48:48,211 INFO pipeline: Pipeline finished in 13.1 minutes
+2026-10-10 18:50:44,254 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:50:45,418 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 18:50:54,023 INFO pipeline: Data stage done: 27874 rows, rainfall source open-meteo-era5
+2026-10-10 18:50:58,498 INFO pipeline: EDA done (OLS R2 = 0.749)
+2026-10-10 18:51:08,408 INFO htf.backtest: val sarima fit 8.8s
+2026-10-10 18:51:25,367 INFO htf.backtest: val sarima fit 15.8s
+2026-10-10 18:51:40,227 INFO htf.backtest: val sarima fit 13.8s
+2026-10-10 18:52:02,072 INFO htf.backtest: val sarima fit 20.7s
+2026-10-10 18:52:43,015 INFO htf.backtest: val sarima fit 37.8s
+2026-10-10 18:52:43,367 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:43,493 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:43,616 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:43,737 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:43,853 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:43,974 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:44,101 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:44,220 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:44,332 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:44,673 INFO htf.backtest: val additive fit 0.3s
+2026-10-10 18:52:44,764 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:44,842 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:44,914 INFO htf.backtest: val additive fit 0.0s
+2026-10-10 18:52:45,002 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,093 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,167 INFO htf.backtest: val additive fit 0.0s
+2026-10-10 18:52:45,249 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,333 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,423 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,518 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,610 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,702 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,774 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,856 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,928 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:52:45,998 INFO htf.backtest: val additive fit 0.0s
+2026-10-10 18:52:46,086 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 18:56:56,621 INFO htf.backtest: val lstm fit 36.6s
+2026-10-10 18:57:30,850 INFO htf.backtest: val lstm fit 34.1s
+2026-10-10 18:57:59,416 INFO htf.backtest: val lstm fit 28.5s
+2026-10-10 18:58:30,632 INFO htf.backtest: val lstm fit 31.1s
+2026-10-10 18:59:01,179 INFO htf.backtest: val lstm fit 30.4s
+2026-10-10 18:59:55,589 INFO htf.backtest: val lstm fit 54.0s
+2026-10-10 19:00:37,859 INFO htf.backtest: val lstm fit 42.0s
+2026-10-10 19:01:45,874 INFO htf.backtest: val lstm fit 67.6s
+2026-10-10 19:01:45,971 INFO htf.backtest: val seasonal_naive fit 0.0s
+2026-10-10 19:01:46,094 INFO pipeline: Tuning done: {"seasonal_naive": {}, "sarima": {"order": [1, 0, 1], "seasonal_order": [1, 1, 1, 14]}, "additive": {"fourier_order": 7, "n_changepoints": 4, "alpha": 0.1}, "gbm": {"day_ahead_params": {"learning_rate": 0.03, "max_iter": 400, "max_leaf_nodes": 63, "min_samples_leaf": 40, "l2_regularization": 1.0, "loss": "absolute_error"}, "intraday_params": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes
+2026-10-10 19:01:46,161 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 19:02:54,519 INFO htf.backtest: block1 sarima fit 66.0s
+2026-10-10 19:02:54,972 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 19:03:06,318 INFO htf.backtest: block1 gbm fit 11.1s
+2026-10-10 19:03:31,729 INFO htf.backtest: block1 lstm fit 25.3s
+2026-10-10 19:03:31,772 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 19:05:01,788 INFO htf.backtest: block2 sarima fit 86.6s
+2026-10-10 19:05:02,277 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 19:05:14,225 INFO htf.backtest: block2 gbm fit 11.7s
+2026-10-10 19:06:52,645 INFO htf.backtest: block2 lstm fit 98.2s
+2026-10-10 19:06:52,867 INFO htf.backtest: block3 seasonal_naive fit 0.0s
+2026-10-10 17:23:51,622 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 17:23:53,385 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 17:24:09,444 INFO pipeline: Data stage done: 27874 rows, rainfall source open-meteo-era5
+2026-10-10 17:24:16,974 INFO pipeline: EDA done (OLS R2 = 0.749)
+2026-10-10 17:24:38,170 INFO htf.backtest: val sarima fit 18.8s
+2026-10-10 17:25:11,250 INFO htf.backtest: val sarima fit 30.5s
+2026-10-10 17:25:11,572 INFO htf.backtest: val additive fit 0.2s
+2026-10-10 17:25:11,887 INFO htf.backtest: val additive fit 0.2s
+2026-10-10 17:25:12,036 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:25:12,256 INFO htf.backtest: val additive fit 0.2s
+2026-10-10 17:25:12,518 INFO htf.backtest: val additive fit 0.2s
+2026-10-10 17:27:57,249 INFO htf.backtest: val lstm fit 12.7s
+2026-10-10 17:28:05,490 INFO htf.backtest: val lstm fit 7.9s
+2026-10-10 17:28:05,522 INFO htf.backtest: val seasonal_naive fit 0.0s
+2026-10-10 17:28:06,813 INFO pipeline: Tuning done: {"seasonal_naive": {}, "sarima": {"order": [1, 0, 1], "seasonal_order": [0, 1, 1, 14]}, "additive": {"fourier_order": 7, "n_changepoints": 4, "alpha": 0.1}, "gbm": {"day_ahead_params": {"learning_rate": 0.05, "max_iter": 400, "max_leaf_nodes": 63, "min_samples_leaf": 80, "l2_regularization": 1.0, "loss": "absolute_error"}, "intraday_params": {"learning_rate": 0.05, "max_iter": 800, "max_leaf_nodes
+2026-10-10 17:28:06,843 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 17:28:51,607 INFO htf.backtest: block1 sarima fit 41.6s
+2026-10-10 17:28:51,964 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 17:29:09,582 INFO htf.backtest: block1 gbm fit 16.8s
+2026-10-10 17:29:17,465 INFO htf.backtest: block1 lstm fit 7.7s
+2026-10-10 17:29:20,780 INFO pipeline: Backtest done
+         task           model     MAE    RMSE   MASE
+3   day_ahead          oracle   4.484   7.113  0.433
+0   day_ahead        additive   5.085   7.538  0.493
+1   day_ahead             gbm   5.160   7.910  0.498
+4   day_ahead          sarima   6.012   8.494  0.582
+5   day_ahead  seasonal_naive   8.502  11.532  0.823
+2   day_ahead            lstm  14.053  17.241  1.360
+6    intraday        additive   4.786   7.238  0.464
+7    intraday             gbm   5.122   7.854  0.495
+8    intraday            lstm   5.399   8.258  0.522
+9    intraday          sarima   5.564   8.078  0.538
+10   intraday  seasonal_naive   8.913  11.878  0.862
+2026-10-10 17:30:05,623 INFO htf.backtest: block1 sarima fit 42.4s
+2026-10-10 17:30:05,990 INFO htf.backtest: block1 additive fit 0.3s
+2026-10-10 17:30:11,236 INFO htf.backtest: block1 gbm fit 5.0s
+2026-10-10 17:30:12,336 INFO htf.backtest: block1 lstm fit 1.0s
+2026-10-10 17:30:12,682 INFO pipeline: Rain-unknown experiment done
+      model  MAE_rain_known  ...  MASE_rain_unknown  MAE_increase_pct
+0  additive           5.085  ...              0.725            46.877
+1       gbm           5.160  ...              0.734            46.726
+2    sarima           6.012  ...              0.814            39.770
+3      lstm          14.053  ...              1.457             7.073
+
+[4 rows x 6 columns]
+2026-10-10 17:30:15,528 INFO pipeline: Analysis done
+2026-10-10 17:30:15,554 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 17:30:16,375 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 17:30:26,015 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 17:31:35,892 INFO htf.backtest: block1 sarima fit 67.5s
+2026-10-10 17:31:36,100 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 17:31:42,148 INFO htf.backtest: block1 gbm fit 5.9s
+2026-10-10 17:31:44,167 INFO htf.backtest: block1 lstm fit 2.0s
+2026-10-10 17:31:44,205 INFO pipeline: Sensitivity scenario base done
+2026-10-10 17:31:44,233 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 17:31:45,085 INFO htf.generator: Calibration: B=168032.8 kappa=0.7353 (lane capacity 662 veh/h)
+2026-10-10 17:31:53,331 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 17:32:56,154 INFO htf.backtest: block1 sarima fit 60.4s
+2026-10-10 17:32:56,337 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 17:33:02,533 INFO htf.backtest: block1 gbm fit 6.0s
+2026-10-10 17:33:04,105 INFO htf.backtest: block1 lstm fit 1.5s
+2026-10-10 17:33:04,141 INFO pipeline: Sensitivity scenario no_rain_effect done
+2026-10-10 17:33:05,889 INFO pipeline: Deployed models: {'day_ahead': 'additive', 'intraday': 'additive'}
+2026-10-10 17:33:10,743 INFO pipeline: Pipeline finished in 9.3 minutes
+2026-10-10 17:39:06,151 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 17:39:07,189 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 17:39:19,097 INFO pipeline: Data stage done: 27874 rows, rainfall source open-meteo-era5
+2026-10-10 17:39:23,183 INFO pipeline: EDA done (OLS R2 = 0.749)
+2026-10-10 17:39:42,614 INFO htf.backtest: val sarima fit 18.0s
+2026-10-10 17:40:15,689 INFO htf.backtest: val sarima fit 31.6s
+2026-10-10 17:40:45,896 INFO htf.backtest: val sarima fit 28.8s
+2026-10-10 17:41:36,913 INFO htf.backtest: val sarima fit 49.4s
+2026-10-10 17:42:30,952 INFO htf.backtest: val sarima fit 51.4s
+2026-10-10 17:42:31,216 INFO htf.backtest: val additive fit 0.2s
+2026-10-10 17:42:31,538 INFO htf.backtest: val additive fit 0.2s
+2026-10-10 17:42:31,720 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:31,890 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,043 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,227 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,315 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,402 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,494 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,584 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,675 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,772 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,900 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:32,995 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,091 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,183 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,282 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,376 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,477 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,584 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,693 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,803 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:33,936 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:34,046 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:34,149 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:34,257 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:42:34,363 INFO htf.backtest: val additive fit 0.1s
+2026-10-10 17:47:00,086 INFO htf.backtest: val lstm fit 58.5s
+2026-10-10 17:48:21,273 INFO htf.backtest: val lstm fit 81.0s
+2026-10-10 17:49:09,052 INFO htf.backtest: val lstm fit 47.6s
+2026-10-10 17:49:58,461 INFO htf.backtest: val lstm fit 48.8s
+2026-10-10 17:51:23,831 INFO htf.backtest: val lstm fit 85.1s
+2026-10-10 17:53:05,809 INFO htf.backtest: val lstm fit 101.7s
+2026-10-10 17:54:18,159 INFO htf.backtest: val lstm fit 72.1s
+2026-10-10 17:55:28,038 INFO htf.backtest: val lstm fit 69.6s
+2026-10-10 17:55:28,062 INFO htf.backtest: val seasonal_naive fit 0.0s
+2026-10-10 17:55:28,100 INFO pipeline: Tuning done: {"seasonal_naive": {}, "sarima": {"order": [1, 0, 1], "seasonal_order": [1, 1, 1, 14]}, "additive": {"fourier_order": 7, "n_changepoints": 4, "alpha": 0.1}, "gbm": {"day_ahead_params": {"learning_rate": 0.03, "max_iter": 400, "max_leaf_nodes": 63, "min_samples_leaf": 40, "l2_regularization": 1.0, "loss": "absolute_error"}, "intraday_params": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes
+2026-10-10 17:55:28,146 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 17:56:42,065 INFO htf.backtest: block1 sarima fit 70.9s
+2026-10-10 17:56:42,321 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 17:56:49,639 INFO htf.backtest: block1 gbm fit 7.0s
+2026-10-10 17:58:30,007 INFO htf.backtest: block1 lstm fit 100.1s
+2026-10-10 17:58:30,056 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 18:00:18,322 INFO htf.backtest: block2 sarima fit 105.4s
+2026-10-10 18:00:18,611 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 18:00:27,512 INFO htf.backtest: block2 gbm fit 8.5s
+2026-10-10 18:02:15,546 INFO htf.backtest: block2 lstm fit 107.8s
+2026-10-10 18:02:15,604 INFO htf.backtest: block3 seasonal_naive fit 0.0s
+2026-10-10 18:04:41,597 INFO htf.backtest: block3 sarima fit 142.8s
+2026-10-10 18:04:41,899 INFO htf.backtest: block3 additive fit 0.1s
+2026-10-10 18:04:52,887 INFO htf.backtest: block3 gbm fit 10.6s
+2026-10-10 18:09:35,040 INFO htf.backtest: block3 lstm fit 281.9s
+2026-10-10 18:09:35,102 INFO htf.backtest: block4 seasonal_naive fit 0.0s
+2026-10-10 18:12:29,351 INFO htf.backtest: block4 sarima fit 170.4s
+2026-10-10 18:12:29,657 INFO htf.backtest: block4 additive fit 0.1s
+2026-10-10 18:12:42,123 INFO htf.backtest: block4 gbm fit 12.1s
+2026-10-10 18:16:57,391 INFO htf.backtest: block4 lstm fit 255.0s
+2026-10-10 18:17:02,745 INFO pipeline: Backtest done
+         task           model    MAE    RMSE   MASE
+3   day_ahead          oracle  4.492   7.045  0.447
+2   day_ahead            lstm  4.913   7.534  0.488
+1   day_ahead             gbm  4.972   7.587  0.494
+0   day_ahead        additive  4.978   7.436  0.496
+4   day_ahead          sarima  5.752   8.211  0.572
+5   day_ahead  seasonal_naive  8.288  12.465  0.828
+8    intraday            lstm  3.863   6.458  0.386
+7    intraday             gbm  4.440   6.996  0.443
+6    intraday        additive  4.643   7.016  0.463
+9    intraday          sarima  5.257   7.665  0.523
+10   intraday  seasonal_naive  8.668  12.828  0.866
+2026-10-10 18:18:16,682 INFO htf.backtest: block1 sarima fit 70.9s
+2026-10-10 18:18:16,819 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:18:21,130 INFO htf.backtest: block1 gbm fit 4.1s
+2026-10-10 18:18:42,431 INFO htf.backtest: block1 lstm fit 20.7s
+2026-10-10 18:20:29,880 INFO htf.backtest: block2 sarima fit 105.3s
+2026-10-10 18:20:30,037 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 18:20:35,244 INFO htf.backtest: block2 gbm fit 5.0s
+2026-10-10 18:21:07,949 INFO htf.backtest: block2 lstm fit 32.6s
+2026-10-10 18:23:34,496 INFO htf.backtest: block3 sarima fit 143.1s
+2026-10-10 18:23:34,703 INFO htf.backtest: block3 additive fit 0.1s
+2026-10-10 18:23:39,993 INFO htf.backtest: block3 gbm fit 5.1s
+2026-10-10 18:24:08,881 INFO htf.backtest: block3 lstm fit 28.8s
+2026-10-10 18:27:03,370 INFO htf.backtest: block4 sarima fit 170.7s
+2026-10-10 18:27:03,599 INFO htf.backtest: block4 additive fit 0.1s
+2026-10-10 18:27:09,797 INFO htf.backtest: block4 gbm fit 6.0s
+2026-10-10 18:28:00,290 INFO htf.backtest: block4 lstm fit 50.4s
+2026-10-10 18:28:00,345 INFO pipeline: Rain-unknown experiment done
+      model  MAE_rain_known  ...  MASE_rain_unknown  MAE_increase_pct
+0      lstm           4.913  ...              0.607            24.016
+1       gbm           4.972  ...              0.643            29.641
+2  additive           4.978  ...              0.631            27.104
+3    sarima           5.752  ...              0.680            18.868
+
+[4 rows x 6 columns]
+2026-10-10 18:28:02,672 INFO pipeline: Analysis done
+2026-10-10 18:28:02,716 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:28:03,558 INFO htf.generator: Calibration: B=169227.9 kappa=0.7761 (lane capacity 698 veh/h)
+2026-10-10 18:28:13,749 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:30:03,082 INFO htf.backtest: block1 sarima fit 106.4s
+2026-10-10 18:30:03,234 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:30:08,087 INFO htf.backtest: block1 gbm fit 4.7s
+2026-10-10 18:30:38,709 INFO htf.backtest: block1 lstm fit 30.5s
+2026-10-10 18:30:38,749 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 18:33:33,100 INFO htf.backtest: block2 sarima fit 170.6s
+2026-10-10 18:33:33,313 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 18:33:38,987 INFO htf.backtest: block2 gbm fit 5.5s
+2026-10-10 18:34:31,072 INFO htf.backtest: block2 lstm fit 52.0s
+2026-10-10 18:34:31,119 INFO pipeline: Sensitivity scenario base done
+2026-10-10 18:34:31,147 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:34:32,004 INFO htf.generator: Calibration: B=168032.8 kappa=0.7353 (lane capacity 662 veh/h)
+2026-10-10 18:34:41,656 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:36:24,948 INFO htf.backtest: block1 sarima fit 101.2s
+2026-10-10 18:36:25,083 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:36:30,527 INFO htf.backtest: block1 gbm fit 5.3s
+2026-10-10 18:36:49,868 INFO htf.backtest: block1 lstm fit 19.3s
+2026-10-10 18:36:49,908 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 18:39:44,896 INFO htf.backtest: block2 sarima fit 170.9s
+2026-10-10 18:39:45,101 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 18:39:50,215 INFO htf.backtest: block2 gbm fit 5.0s
+2026-10-10 18:40:45,011 INFO htf.backtest: block2 lstm fit 54.7s
+2026-10-10 18:40:45,061 INFO pipeline: Sensitivity scenario no_rain_effect done
+2026-10-10 18:40:45,088 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:40:45,939 INFO htf.generator: Calibration: B=169227.9 kappa=0.8227 (lane capacity 740 veh/h)
+2026-10-10 18:40:55,298 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:42:25,797 INFO htf.backtest: block1 sarima fit 88.2s
+2026-10-10 18:42:26,309 INFO htf.backtest: block1 additive fit 0.4s
+2026-10-10 18:42:32,110 INFO htf.backtest: block1 gbm fit 5.7s
+2026-10-10 18:43:03,083 INFO htf.backtest: block1 lstm fit 30.9s
+2026-10-10 18:43:03,123 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 18:45:47,099 INFO htf.backtest: block2 sarima fit 160.2s
+2026-10-10 18:45:47,397 INFO htf.backtest: block2 additive fit 0.2s
+2026-10-10 18:45:54,231 INFO htf.backtest: block2 gbm fit 6.7s
+2026-10-10 18:46:45,635 INFO htf.backtest: block2 lstm fit 51.2s
+2026-10-10 18:46:45,708 INFO pipeline: Sensitivity scenario double_rain_effect done
+2026-10-10 18:46:45,743 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:46:47,341 INFO htf.generator: Calibration: B=169227.9 kappa=0.7860 (lane capacity 707 veh/h)
+2026-10-10 18:47:00,202 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:48:36,939 INFO htf.backtest: block1 sarima fit 93.1s
+2026-10-10 18:48:37,222 INFO htf.backtest: block1 additive fit 0.2s
+2026-10-10 18:48:41,812 INFO htf.backtest: block1 gbm fit 4.5s
+2026-10-10 18:49:25,339 INFO htf.backtest: block1 lstm fit 43.5s
+2026-10-10 18:49:25,378 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 18:51:46,317 INFO htf.backtest: block2 sarima fit 137.3s
+2026-10-10 18:51:46,525 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 18:51:53,113 INFO htf.backtest: block2 gbm fit 6.4s
+2026-10-10 18:52:42,021 INFO htf.backtest: block2 lstm fit 48.8s
+2026-10-10 18:52:42,071 INFO pipeline: Sensitivity scenario more_incidents done
+2026-10-10 18:52:42,098 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:52:42,917 INFO htf.generator: Calibration: B=169227.9 kappa=0.7785 (lane capacity 701 veh/h)
+2026-10-10 18:52:52,181 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 18:54:29,579 INFO htf.backtest: block1 sarima fit 95.3s
+2026-10-10 18:54:29,725 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 18:54:34,357 INFO htf.backtest: block1 gbm fit 4.5s
+2026-10-10 18:55:15,740 INFO htf.backtest: block1 lstm fit 41.3s
+2026-10-10 18:55:15,781 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 18:57:42,369 INFO htf.backtest: block2 sarima fit 141.2s
+2026-10-10 18:57:42,570 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 18:57:47,850 INFO htf.backtest: block2 gbm fit 5.2s
+2026-10-10 18:58:41,408 INFO htf.backtest: block2 lstm fit 53.5s
+2026-10-10 18:58:41,454 INFO pipeline: Sensitivity scenario more_noise done
+2026-10-10 18:58:41,479 INFO htf.data_sources: Loaded cached Open-Meteo rainfall (4344 rows)
+2026-10-10 18:58:42,339 INFO htf.generator: Calibration: B=171209.9 kappa=0.7699 (lane capacity 693 veh/h)
+2026-10-10 18:58:51,066 INFO htf.backtest: block1 seasonal_naive fit 0.0s
+2026-10-10 19:00:30,316 INFO htf.backtest: block1 sarima fit 97.1s
+2026-10-10 19:00:30,449 INFO htf.backtest: block1 additive fit 0.1s
+2026-10-10 19:00:34,961 INFO htf.backtest: block1 gbm fit 4.4s
+2026-10-10 19:01:01,445 INFO htf.backtest: block1 lstm fit 26.4s
+2026-10-10 19:01:01,492 INFO htf.backtest: block2 seasonal_naive fit 0.0s
+2026-10-10 19:04:00,861 INFO htf.backtest: block2 sarima fit 173.9s
+2026-10-10 19:04:01,103 INFO htf.backtest: block2 additive fit 0.1s
+2026-10-10 19:04:06,500 INFO htf.backtest: block2 gbm fit 5.3s
+2026-10-10 19:04:48,520 INFO htf.backtest: block2 lstm fit 41.9s
+2026-10-10 19:04:48,565 INFO pipeline: Sensitivity scenario no_friday_effect done
+2026-10-10 19:10:05,582 INFO pipeline: Deployed models: {'day_ahead': 'lstm', 'intraday': 'lstm'}
+2026-10-10 19:10:08,925 INFO pipeline: Pipeline finished in 91.0 minutes

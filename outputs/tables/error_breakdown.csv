@@ -1,0 +1,133 @@
+task,model,level,MAE,n,factor
+day_ahead,additive,dry,4.964948994886775,7032,rain
+day_ahead,additive,rain,5.042458594213976,1455,rain
+day_ahead,gbm,dry,5.195623386292263,7032,rain
+day_ahead,gbm,rain,4.922884881187097,1455,rain
+day_ahead,lstm,dry,4.856755205846484,7032,rain
+day_ahead,lstm,rain,5.210859836540681,1455,rain
+day_ahead,oracle,dry,4.56556070826587,7032,rain
+day_ahead,oracle,rain,4.137153054577238,1455,rain
+day_ahead,sarima,dry,5.7837582893536705,7032,rain
+day_ahead,sarima,rain,5.600470797964158,1455,rain
+day_ahead,seasonal_naive,dry,7.298883674630262,7032,rain
+day_ahead,seasonal_naive,rain,13.06872852233677,1455,rain
+intraday,additive,dry,4.647820138125525,30593,rain
+intraday,additive,rain,4.625003499405314,7570,rain
+intraday,gbm,dry,4.457871682674733,30593,rain
+intraday,gbm,rain,4.707775374325229,7570,rain
+intraday,lstm,dry,3.851706540812257,30593,rain
+intraday,lstm,rain,4.0744211012547575,7570,rain
+intraday,sarima,dry,5.28260224378745,30593,rain
+intraday,sarima,rain,5.153641562666409,7570,rain
+intraday,seasonal_naive,dry,7.676747948877194,30593,rain
+intraday,seasonal_naive,rain,12.672115808014091,7570,rain
+day_ahead,additive,friday,5.1162818328356146,1066,day_type
+day_ahead,additive,holiday,3.8757525297215674,447,day_type
+day_ahead,additive,saturday,4.639168376155217,1060,day_type
+day_ahead,additive,sunday,3.2133037121336976,1061,day_type
+day_ahead,additive,weekday,5.509385339941985,4853,day_type
+day_ahead,gbm,friday,6.065211297431312,1066,day_type
+day_ahead,gbm,holiday,3.7393119263788273,447,day_type
+day_ahead,gbm,saturday,4.713203918566618,1060,day_type
+day_ahead,gbm,sunday,3.2165500157666083,1061,day_type
+day_ahead,gbm,weekday,5.59502941684985,4853,day_type
+day_ahead,lstm,friday,5.369818264875955,1066,day_type
+day_ahead,lstm,holiday,4.10515947149904,447,day_type
+day_ahead,lstm,saturday,4.36316153184048,1060,day_type
+day_ahead,lstm,sunday,3.753703667650873,1061,day_type
+day_ahead,lstm,weekday,5.268419596215298,4853,day_type
+day_ahead,oracle,friday,4.728803676472436,1066,day_type
+day_ahead,oracle,holiday,3.2360841042295565,447,day_type
+day_ahead,oracle,saturday,4.203737535477572,1060,day_type
+day_ahead,oracle,sunday,2.9323451683127235,1061,day_type
+day_ahead,oracle,weekday,4.9598117185327055,4853,day_type
+day_ahead,sarima,friday,5.578110016612167,1066,day_type
+day_ahead,sarima,holiday,4.9147817517264345,447,day_type
+day_ahead,sarima,saturday,7.842063776192815,1060,day_type
+day_ahead,sarima,sunday,3.633234581401589,1061,day_type
+day_ahead,sarima,weekday,5.874603562211232,4853,day_type
+day_ahead,seasonal_naive,friday,7.602095059412133,1066,day_type
+day_ahead,seasonal_naive,holiday,17.728001491424312,447,day_type
+day_ahead,seasonal_naive,saturday,6.386084905660377,1060,day_type
+day_ahead,seasonal_naive,sunday,5.107131636820609,1061,day_type
+day_ahead,seasonal_naive,weekday,8.680111958238891,4853,day_type
+intraday,additive,friday,4.656301327052154,4787,day_type
+intraday,additive,holiday,3.836911151847743,2009,day_type
+intraday,additive,saturday,4.655741574386,4766,day_type
+intraday,additive,sunday,3.3678363687569925,4779,day_type
+intraday,additive,weekday,4.991284697539102,21822,day_type
+intraday,gbm,friday,4.806350162756345,4787,day_type
+intraday,gbm,holiday,3.8383258414701564,2009,day_type
+intraday,gbm,saturday,4.69418359718671,4766,day_type
+intraday,gbm,sunday,3.2873572835114184,4779,day_type
+intraday,gbm,weekday,4.729886062001145,21822,day_type
+intraday,lstm,friday,3.695184011295325,4787,day_type
+intraday,lstm,holiday,4.068146101145161,2009,day_type
+intraday,lstm,saturday,4.320290884170054,4766,day_type
+intraday,lstm,sunday,3.1975342001286045,4779,day_type
+intraday,lstm,weekday,3.9842980599361866,21822,day_type
+intraday,sarima,friday,4.781301179215152,4787,day_type
+intraday,sarima,holiday,4.760175820873409,2009,day_type
+intraday,sarima,saturday,7.309755548662051,4766,day_type
+intraday,sarima,sunday,3.8137931185478755,4779,day_type
+intraday,sarima,weekday,5.274861279721057,21822,day_type
+intraday,seasonal_naive,friday,7.88947496692431,4787,day_type
+intraday,seasonal_naive,holiday,18.13692550190808,2009,day_type
+intraday,seasonal_naive,saturday,6.7312036648482305,4766,day_type
+intraday,seasonal_naive,sunday,5.514246355583455,4779,day_type
+intraday,seasonal_naive,weekday,9.080064460941557,21822,day_type
+day_ahead,additive,AM peak,4.611371135793555,1820,period
+day_ahead,additive,PM peak,4.507176572092774,1821,period
+day_ahead,additive,off-peak,5.293032311535272,4846,period
+day_ahead,gbm,AM peak,4.8469793741744756,1820,period
+day_ahead,gbm,PM peak,4.740208930928119,1821,period
+day_ahead,gbm,off-peak,5.415806485826821,4846,period
+day_ahead,lstm,AM peak,4.806633077359898,1820,period
+day_ahead,lstm,PM peak,4.34181879966791,1821,period
+day_ahead,lstm,off-peak,5.175398149956435,4846,period
+day_ahead,oracle,AM peak,4.142990384078015,1820,period
+day_ahead,oracle,PM peak,3.9735671817289364,1821,period
+day_ahead,oracle,off-peak,4.818091675192962,4846,period
+day_ahead,sarima,AM peak,6.370048902976573,1820,period
+day_ahead,sarima,PM peak,5.0189913127395265,1821,period
+day_ahead,sarima,off-peak,5.795914386681144,4846,period
+day_ahead,seasonal_naive,AM peak,7.153708791208791,1820,period
+day_ahead,seasonal_naive,PM peak,8.008649093904449,1821,period
+day_ahead,seasonal_naive,off-peak,8.819077589764754,4846,period
+intraday,additive,AM peak,4.369226743758528,3639,period
+intraday,additive,PM peak,4.061982343627251,10926,period
+intraday,additive,off-peak,4.954708143451301,23598,period
+intraday,gbm,AM peak,4.401619773106619,3639,period
+intraday,gbm,PM peak,3.8902834212291193,10926,period
+intraday,gbm,off-peak,4.80950915149698,23598,period
+intraday,lstm,AM peak,3.9427053521620086,3639,period
+intraday,lstm,PM peak,3.231358763475358,10926,period
+intraday,lstm,off-peak,4.19634271181111,23598,period
+intraday,sarima,AM peak,6.465325688685655,3639,period
+intraday,sarima,PM peak,4.6171882841347465,10926,period
+intraday,sarima,off-peak,5.3669377786249175,23598,period
+intraday,seasonal_naive,AM peak,7.682078409819548,3639,period
+intraday,seasonal_naive,PM peak,8.008649093904449,10926,period
+intraday,seasonal_naive,off-peak,9.124717490182784,23598,period
+day_ahead,additive,incident,35.847440856774185,125,incident
+day_ahead,additive,no incident,4.516786472079451,8362,incident
+day_ahead,gbm,incident,36.814437154559904,125,incident
+day_ahead,gbm,no incident,4.675510226048127,8362,incident
+day_ahead,lstm,incident,36.41680130815506,125,incident
+day_ahead,lstm,no incident,4.446592143764623,8362,incident
+day_ahead,oracle,incident,36.15397227434457,125,incident
+day_ahead,oracle,no incident,4.0188153624303276,8362,incident
+day_ahead,sarima,incident,35.05159921244166,125,incident
+day_ahead,sarima,no incident,5.314353432219285,8362,incident
+day_ahead,seasonal_naive,incident,35.004,125,incident
+day_ahead,seasonal_naive,no incident,7.888692896436259,8362,incident
+intraday,additive,incident,33.2901287238663,570,incident
+intraday,additive,no incident,4.208939552671205,37593,incident
+intraday,gbm,incident,35.975667250850606,570,incident
+intraday,gbm,no incident,4.030308771279898,37593,incident
+intraday,lstm,incident,34.94261084174553,570,incident
+intraday,lstm,no incident,3.425141323112626,37593,incident
+intraday,sarima,incident,33.5804920322407,570,incident
+intraday,sarima,no incident,4.82756993629657,37593,incident
+intraday,seasonal_naive,incident,35.30263157894737,570,incident
+intraday,seasonal_naive,no incident,8.263776944289274,37593,incident

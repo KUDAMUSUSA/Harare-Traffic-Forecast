@@ -1,0 +1,9 @@
+model,task,significantly_better,significantly_worse,corridors
+sarima,day_ahead,11,0,11
+additive,day_ahead,11,0,11
+gbm,day_ahead,11,0,11
+lstm,day_ahead,11,0,11
+sarima,intraday,11,0,11
+additive,intraday,11,0,11
+gbm,intraday,11,0,11
+lstm,intraday,11,0,11

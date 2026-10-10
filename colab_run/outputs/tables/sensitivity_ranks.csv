@@ -1,0 +1,6 @@
+model,base,no_rain_effect,double_rain_effect,more_incidents,more_noise,no_friday_effect
+additive,3.0,2.0,3.0,3.0,3.0,2.0
+gbm,1.0,1.0,1.0,2.0,2.0,1.0
+lstm,2.0,3.0,2.0,1.0,1.0,3.0
+sarima,4.0,4.0,4.0,4.0,4.0,4.0
+seasonal_naive,5.0,5.0,5.0,5.0,5.0,5.0

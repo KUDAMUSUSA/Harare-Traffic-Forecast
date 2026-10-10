@@ -1,0 +1,24 @@
+{
+  "all_features_val_mae": [
+    5.280622480870287,
+    4.700417561427431
+  ],
+  "selected_features_val_mae": [
+    5.267336113805827,
+    4.6952230325945665
+  ],
+  "dropped_day_ahead": [
+    "ci_mean_lag1d",
+    "is_friday",
+    "is_holiday",
+    "rain_any",
+    "trend_day"
+  ],
+  "dropped_intraday": [
+    "ci_lag7d",
+    "is_am_peak",
+    "is_holiday",
+    "rain_any",
+    "trend_day"
+  ]
+}

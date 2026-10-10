@@ -1,0 +1,96 @@
+{
+  "seasonal_naive": {},
+  "sarima": {
+    "order": [
+      1,
+      0,
+      1
+    ],
+    "seasonal_order": [
+      1,
+      1,
+      1,
+      14
+    ]
+  },
+  "additive": {
+    "fourier_order": 7,
+    "n_changepoints": 4,
+    "alpha": 0.1
+  },
+  "gbm": {
+    "day_ahead_params": {
+      "learning_rate": 0.03,
+      "max_iter": 400,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "loss": "absolute_error"
+    },
+    "intraday_params": {
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 40,
+      "l2_regularization": 5.0,
+      "loss": "absolute_error"
+    },
+    "features_day": [
+      "corridor_code",
+      "hour",
+      "hour_sin",
+      "hour_cos",
+      "is_friday",
+      "is_saturday",
+      "is_sunday_or_holiday",
+      "is_holiday",
+      "is_am_peak",
+      "is_pm_peak",
+      "trend_day",
+      "rain_mm",
+      "rain_prev_mm",
+      "rain_any",
+      "rain_x_peak",
+      "ci_lag1d",
+      "ci_lag7d",
+      "ci_mean_lag1d",
+      "ci_same_hour_mean7",
+      "ci_same_dow_mean4w",
+      "ci_daytype_profile"
+    ],
+    "features_intra": [
+      "corridor_code",
+      "hour",
+      "hour_sin",
+      "hour_cos",
+      "is_friday",
+      "is_saturday",
+      "is_sunday_or_holiday",
+      "is_holiday",
+      "is_am_peak",
+      "is_pm_peak",
+      "trend_day",
+      "rain_mm",
+      "rain_prev_mm",
+      "rain_any",
+      "rain_x_peak",
+      "ci_lag1d",
+      "ci_lag7d",
+      "ci_mean_lag1d",
+      "ci_same_hour_mean7",
+      "ci_same_dow_mean4w",
+      "ci_daytype_profile",
+      "horizon",
+      "issue_hour",
+      "ci_now",
+      "ci_prev1",
+      "anomaly_now",
+      "anomaly_mean3"
+    ]
+  },
+  "lstm": {
+    "hidden": 32,
+    "lr": 0.003,
+    "dropout": 0.0
+  }
+}

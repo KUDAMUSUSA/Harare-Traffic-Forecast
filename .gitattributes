@@ -1,0 +1,6 @@
+﻿# Normalise line endings so Windows and Colab files are identical
+* text=auto
+*.png binary
+*.docx binary
+*.joblib binary
+*.gz binary

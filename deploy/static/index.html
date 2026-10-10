@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harare Congestion Forecasts</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #e4e3df;
+    --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #77766f;
+    --series-obs: #0b0b0b; --series-intra: #eb6834; --series-day: #2a78d6;
+    --good: #0ca30c; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b;
+    --accent: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-0: #121211; --surface-1: #1a1a19; --border: #33332f;
+      --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
+      --series-obs: #f0efec; --series-intra: #d95926; --series-day: #3987e5; --accent: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --border: #33332f;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
+    --series-obs: #f0efec; --series-intra: #d95926; --series-day: #3987e5; --accent: #3987e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 24px 8px; max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: var(--text-secondary); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 8px 24px 40px; display: grid;
+         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  .full { grid-column: 1 / -1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; color: var(--text-secondary); font-weight: 600; padding: 6px 8px;
+       border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  tr.sel td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  tbody tr { cursor: pointer; }
+  .band { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; white-space: nowrap; }
+  .band i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .controls { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  select, button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+                   background: var(--surface-1); color: var(--text-primary); }
+  .chart-wrap { position: relative; height: 290px; }
+  .actions { list-style: none; margin: 0; padding: 0; }
+  .actions li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .actions .who { font-weight: 600; }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border);
+         color: var(--text-secondary); margin-left: 6px; }
+  .tag.now { border-color: var(--critical); color: var(--critical); }
+  .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--text-secondary); flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--c);
+                         vertical-align: middle; margin-right: 6px; }
+  .legend span.dash::before { border-top-style: dashed; }
+  .err { color: var(--critical); }
+  .when { display: block; font-size: 11.5px; color: var(--text-muted); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 8px 16px 32px; } header { padding: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Harare CBD corridor congestion forecasts</h1>
+  <div class="meta" id="meta">Loading…</div>
+</header>
+<main>
+  <section class="card full">
+    <h2>Corridors</h2>
+    <div style="overflow-x:auto">
+    <table id="tbl">
+      <thead><tr><th>Corridor</th><th style="text-align:right">Latest</th><th>Next reading</th>
+        <th>Tomorrow AM peak (07–10)</th><th>Tomorrow PM peak (16–19)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin:8px 0 0">
+      Congestion index 0–100 (100 × (1 − speed / 60 km/h)). Bands: Free flow &lt; 25, Moderate 25–50,
+      Heavy 50–70, Severe ≥ 70. Click a row to chart the corridor.</p>
+  </section>
+  <section class="card">
+    <div class="controls">
+      <h2 style="margin:0">Forecast for</h2>
+      <select id="corr" aria-label="Corridor"></select>
+    </div>
+    <div class="legend">
+      <span style="--c:var(--series-obs)">Observed today</span>
+      <span class="dash" style="--c:var(--series-intra)">Next 1–6 hours</span>
+      <span style="--c:var(--series-day)">Tomorrow</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chart" aria-label="Forecast chart" role="img"></canvas></div>
+  </section>
+  <section class="card">
+    <h2>Actions</h2>
+    <ul class="actions" id="actions"></ul>
+  </section>
+</main>
+<script>
+const BANDS = [[25, "Free flow", "--good"], [50, "Moderate", "--warning"], [70, "Heavy", "--serious"],
+               [1e9, "Severe", "--critical"]];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const bandOf = v => BANDS.find(b => v < b[0]);
+const bandHtml = v => {
+  if (v === null || v === undefined) return "<span class='band'>–</span>";
+  const b = bandOf(v);
+  return `<span class="band"><i style="background:var(${b[2]})"></i>${b[1]} · ${v.toFixed(0)}</span>`;
+};
+let data = null, chart = null, current = null;
+try { current = localStorage.getItem("htf-corridor"); } catch (e) {}
+
+async function load() {
+  try {
+    const r = await fetch("/api/forecast");
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+    render();
+  } catch (e) {
+    document.getElementById("meta").innerHTML = `<span class="err">Could not load forecasts (${e}).</span>`;
+  }
+}
+
+function render() {
+  const m = data.models;
+  document.getElementById("meta").innerHTML =
+    `<span>Issued after the ${data.issue_time.slice(11,16)} reading on ${data.issue_time.slice(0,10)}</span>` +
+    `<span>Next-day model: <b>${m.next_day}</b></span><span>Intraday model: <b>${m.intraday}</b></span>` +
+    `<span>Rain forecast tomorrow: ${data.rain_tomorrow_mm.toFixed(1)} mm</span>` +
+    `<span>Models trained to ${data.trained_until}</span>`;
+  const sel = document.getElementById("corr");
+  if (!sel.options.length) {
+    data.corridors.forEach(c => sel.add(new Option(c.name, c.corridor_id)));
+    sel.onchange = () => { current = sel.value; try { localStorage.setItem("htf-corridor", current); } catch (e) {} draw(); };
+  }
+  if (!current || !data.corridors.some(c => c.corridor_id === current)) current = data.corridors[0].corridor_id;
+  sel.value = current;
+  const tb = document.querySelector("#tbl tbody");
+  tb.innerHTML = "";
+  data.corridors.forEach(c => {
+    const tr = document.createElement("tr");
+    if (c.corridor_id === current) tr.className = "sel";
+    tr.innerHTML = `<td>${c.name}</td><td class="num">${c.latest_ci === null ? "–" : c.latest_ci.toFixed(0)}</td>` +
+      `<td>${bandHtml(c.next_hour_ci)}${c.next_hour_label ? `<span class="when">${c.next_hour_label}</span>` : ""}</td>` +
+      `<td>${bandHtml(c.am_peak_max)}</td><td>${bandHtml(c.pm_peak_max)}</td>`;
+    tr.onclick = () => { current = c.corridor_id; sel.value = current; draw(); };
+    tb.appendChild(tr);
+  });
+  const ul = document.getElementById("actions");
+  ul.innerHTML = "";
+  data.actions.forEach(a => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="who">${a.stakeholder}</span><span class="tag ${a.urgency}">${a.urgency}</span><br>${a.action}`;
+    ul.appendChild(li);
+  });
+  draw();
+}
+
+function draw() {
+  document.querySelectorAll("#tbl tbody tr").forEach((tr, i) =>
+    tr.className = data.corridors[i].corridor_id === current ? "sel" : "");
+  const c = data.corridors.find(x => x.corridor_id === current);
+  const hours = [...Array(14).keys()].map(i => i + 6);
+  const labels = hours.map(h => `Today ${String(h).padStart(2, "0")}:00`)
+    .concat(hours.map(h => `Tomorrow ${String(h).padStart(2, "0")}:00`));
+  const fill = (arr, offset) => { const out = Array(28).fill(null);
+    arr.forEach(p => out[offset + p.hour - 6] = p.ci); return out; };
+  const obs = fill(c.today_observed, 0), intra = fill(c.next_hours, 0), day = fill(c.tomorrow, 14);
+  const lastObs = c.today_observed.at(-1);
+  if (lastObs && c.next_hours.length) intra[lastObs.hour - 6] = lastObs.ci;   // join the lines
+  const ds = (label, d, color, dash) => ({ label, data: d, borderColor: color, backgroundColor: color,
+    borderWidth: 2, pointRadius: 2.5, pointHoverRadius: 5, borderDash: dash ? [5, 4] : [], spanGaps: false, tension: 0.2 });
+  const cfg = { type: "line",
+    data: { labels, datasets: [ds("Observed today", obs, css("--series-obs")),
+      ds("Next 1–6 hours", intra, css("--series-intra"), true), ds("Tomorrow", day, css("--series-day"))] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: x => x.raw === null ? null : `${x.dataset.label}: ${x.raw.toFixed(1)} (${bandOf(x.raw)[1]})` } } },
+      scales: { y: { min: 0, max: 100, title: { display: true, text: "Congestion index", color: css("--text-secondary") },
+                     grid: { color: css("--border") }, ticks: { color: css("--text-secondary") } },
+                x: { grid: { display: false }, ticks: { color: css("--text-secondary"), maxRotation: 0, autoSkip: false,
+                     callback: (v, i) => i % 7 === 0 ? labels[i] : "" } } } } };
+  if (chart) chart.destroy();
+  chart = new Chart(document.getElementById("chart"), cfg);
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

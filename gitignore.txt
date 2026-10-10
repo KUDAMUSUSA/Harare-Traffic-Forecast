@@ -1,0 +1,19 @@
+# Environment
+traffic/
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & models (large/regenerable)
+data/raw/
+*.pkl
+*.h5
+*.joblib
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

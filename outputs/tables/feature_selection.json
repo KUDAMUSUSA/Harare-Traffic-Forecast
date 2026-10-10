@@ -1,0 +1,12 @@
+{
+  "all_features_val_mae": [
+    5.290608652526251,
+    4.7010411155058796
+  ],
+  "selected_features_val_mae": [
+    5.2931205113064115,
+    4.704257228463707
+  ],
+  "dropped_day_ahead": [],
+  "dropped_intraday": []
+}

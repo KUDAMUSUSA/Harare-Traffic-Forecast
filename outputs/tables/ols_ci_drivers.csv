@@ -1,0 +1,9 @@
+term,coef,se,p
+Intercept,49.9885,0.3781,0.0
+"C(day_type, Treatment('weekday'))[T.friday]",4.9945,0.1823,0.0
+"C(day_type, Treatment('weekday'))[T.holiday]",-34.3023,0.4015,0.0
+"C(day_type, Treatment('weekday'))[T.saturday]",-27.3409,0.2817,0.0
+"C(day_type, Treatment('weekday'))[T.sunday]",-35.7799,0.229,0.0
+rain_any,11.6624,0.2119,0.0
+rain_x_peak,-3.9725,0.3548,0.0
+rain_prev_mm,0.0442,0.1096,0.687

@@ -1,0 +1,11 @@
+dimension,check,count,percent_of_rows
+Completeness,Missing average speed,359,1.286
+Completeness,Missing vehicle count,289,1.035
+Coverage,Expected corridor-hour cells absent from feed,37,0.133
+Validity,Speed outside 2-120 km/h,42,0.15
+Validity,Negative vehicle count,0,0.0
+Uniqueness,Exact duplicate rows,43,0.154
+Uniqueness,Repeated corridor-hour keys,84,0.301
+Conformity,Timestamp not in ISO format,149,0.534
+Conformity,Timestamp cannot be parsed,0,0.0
+Consistency,Corridor name not in master list,116,0.415

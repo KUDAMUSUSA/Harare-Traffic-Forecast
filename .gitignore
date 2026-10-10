@@ -1,0 +1,26 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated data, models and run outputs (recreated by run_pipeline.py)
+data/
+models/
+runs/
+outputs/predictions*.csv.gz
+outputs/run_comparison/
+
+# Dashboard databases
+deploy/*.sqlite
+
+# Camera feed configs may hold access details: only the template is shared
+deploy/*feed*.json
+!deploy/camera_feed.example.json
+
+# Editors and OS
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
